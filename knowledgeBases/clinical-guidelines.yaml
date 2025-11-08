@@ -1,0 +1,25 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Clinical Guidelines (Azure AI Search)
+# description: Evidence-based clinical practice guidelines, treatment protocols, and best practices for patient care across multiple specialties.
+# type: AzureAISearch
+# category: Clinical Knowledge
+# tags: [guidelines, protocols, best-practices, evidence-based]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+kbTemplate:
+  identity:
+    urn: "urn:enterprise:kb:clinical-guidelines:v1"
+  name: "clinicalGuidelines"
+  type: AzureAISearch
+  connection:
+    endpoint: "https://search-clinical.enterprise.com"
+    index: "clinical-guidelines-v2"
+    connectionStringSecretRef:
+      keyName: "azure-search-connection"
+  indexing:
+    autoIngest: true
+    schedule: "0 2 * * *"

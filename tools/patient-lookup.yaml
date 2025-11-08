@@ -1,0 +1,26 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Patient Lookup
+# description: Search and retrieve patient records from the EHR system. Access demographics, medical history, and clinical data.
+# dependsOnServer: urn:enterprise:mcp:ehr-server:v1
+# category: Patient Management
+# tags: [patient-data, search, ehr]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+toolTemplate:
+  identity:
+    urn: "urn:enterprise:tool:patient-lookup:v1"
+  name: "patientLookup"
+  description: "Search and retrieve patient records from EHR"
+  mcp:
+    serverRef:
+      urn: "urn:enterprise:mcp:ehr-server:v1"
+    toolName: "searchPatients"
+  timeoutMs: 5000
+  retries: 2
+  limits:
+    rpm: 100
+    concurrency: 5

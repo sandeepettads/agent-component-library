@@ -1,0 +1,25 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Provider Directory (Azure AI Search)
+# description: Searchable directory of healthcare providers including specialties, credentials, locations, and availability for referrals and care coordination.
+# type: AzureAISearch
+# category: Provider Management
+# tags: [providers, directory, specialists, referrals]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+kbTemplate:
+  identity:
+    urn: "urn:enterprise:kb:provider-directory:v1"
+  name: "providerDirectory"
+  type: AzureAISearch
+  connection:
+    endpoint: "https://search-providers.enterprise.com"
+    index: "provider-directory-v1"
+    connectionStringSecretRef:
+      keyName: "azure-search-connection"
+  indexing:
+    autoIngest: true
+    schedule: "0 */6 * * *"

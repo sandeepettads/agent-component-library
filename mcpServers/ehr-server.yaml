@@ -1,0 +1,24 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: EHR Integration Server
+# description: Electronic Health Record integration server with OAuth2.1 authentication. Provides access to patient data, care plans, and clinical documentation.
+# category: Healthcare Systems
+# tags: [ehr, fhir, clinical-data, patient-records]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+identity:
+  urn: "urn:enterprise:mcp:ehr-server:v1"
+  displayName: "EHR Integration Server"
+url: "https://mcp-ehr.enterprise.com"
+protocol: https
+authentication:
+  type: OAuth2.1
+  oauth2_1:
+    clientId: "clinical-agent"
+    clientSecretRef:
+      keyName: "ehr-client-secret"
+    tokenUrl: "https://auth.enterprise.com/oauth/token"
+    scope: "ehr.read ehr.write care-plans.manage"

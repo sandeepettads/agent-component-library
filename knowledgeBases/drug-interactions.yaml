@@ -1,0 +1,21 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Drug Interactions Database (Postgres)
+# description: Comprehensive medication interaction database with contraindications, side effects, and dosing guidance. Powered by pgvector for semantic search.
+# type: PostgresPgvector
+# category: Medication Safety
+# tags: [medications, drug-interactions, pharmacy, safety]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+kbTemplate:
+  identity:
+    urn: "urn:enterprise:kb:drug-interactions:v1"
+  name: "drugInteractions"
+  type: PostgresPgvector
+  connection:
+    database: "clinical_knowledge"
+    connectionStringSecretRef:
+      keyName: "postgres-clinical-connection"

@@ -1,0 +1,21 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Balanced (General Purpose)
+# description: Medium temperature (0.5) for versatile performance. Suitable for most agent tasks including care coordination, patient communication, and general clinical workflows.
+# useCase: General care coordination, patient engagement, workflow automation
+# tags: [balanced, general-purpose, versatile]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+llmTemplate:
+  provider: AzureOpenAI
+  gatewayRef:
+    urn: "urn:enterprise:gateway:clinical-llm:v1"
+  model: "gpt-4o"
+  parameters:
+    temperature: 0.5
+    topP: 0.95
+    maxTokens: 4000
+    stopSequences: ["[END_CARE_PLAN]"]

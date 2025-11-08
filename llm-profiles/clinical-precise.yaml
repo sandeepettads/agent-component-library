@@ -1,0 +1,21 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Clinical (Precise & Factual)
+# description: Low temperature (0.3) for maximum accuracy and consistency. Best for clinical documentation, data analysis, care plan review, and fact-based medical tasks requiring high precision.
+# useCase: Clinical documentation, lab result analysis, care coordination
+# tags: [precise, factual, clinical, low-temperature]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+llmTemplate:
+  provider: AzureOpenAI
+  gatewayRef:
+    urn: "urn:enterprise:gateway:clinical-llm:v1"
+  model: "gpt-4-turbo"
+  parameters:
+    temperature: 0.3
+    topP: 0.9
+    maxTokens: 4000
+    stopSequences: ["[END_CARE_PLAN]", "[PHI_BOUNDARY]"]

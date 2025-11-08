@@ -1,0 +1,143 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-11-08T19:51:00Z",
+  "description": "Component catalog index for Agent Builder Wizard",
+  "components": {
+    "mcpServers": [
+      {
+        "id": "ehr-server",
+        "file": "mcpServers/ehr-server.yaml",
+        "urn": "urn:enterprise:mcp:ehr-server:v1",
+        "displayName": "EHR Integration Server",
+        "category": "Healthcare Systems",
+        "tags": ["ehr", "fhir", "clinical-data", "patient-records"]
+      },
+      {
+        "id": "scheduling-system",
+        "file": "mcpServers/scheduling-system.yaml",
+        "urn": "urn:enterprise:mcp:scheduling:v1",
+        "displayName": "Scheduling System",
+        "category": "Healthcare Systems",
+        "tags": ["scheduling", "appointments", "calendar"]
+      }
+    ],
+    "tools": [
+      {
+        "id": "patient-lookup",
+        "file": "tools/patient-lookup.yaml",
+        "urn": "urn:enterprise:tool:patient-lookup:v1",
+        "displayName": "Patient Lookup",
+        "dependsOnServer": "urn:enterprise:mcp:ehr-server:v1",
+        "category": "Patient Management",
+        "tags": ["patient-data", "search", "ehr"]
+      },
+      {
+        "id": "care-plan-manager",
+        "file": "tools/care-plan-manager.yaml",
+        "urn": "urn:enterprise:tool:care-plan:v1",
+        "displayName": "Care Plan Manager",
+        "dependsOnServer": "urn:enterprise:mcp:ehr-server:v1",
+        "category": "Care Coordination",
+        "tags": ["care-plans", "treatment", "patient-care"]
+      },
+      {
+        "id": "appointment-scheduler",
+        "file": "tools/appointment-scheduler.yaml",
+        "urn": "urn:enterprise:tool:appointment:v1",
+        "displayName": "Appointment Scheduler",
+        "dependsOnServer": "urn:enterprise:mcp:scheduling:v1",
+        "category": "Scheduling",
+        "tags": ["appointments", "scheduling", "calendar"]
+      }
+    ],
+    "knowledgeBases": [
+      {
+        "id": "clinical-guidelines",
+        "file": "knowledgeBases/clinical-guidelines.yaml",
+        "urn": "urn:enterprise:kb:clinical-guidelines:v1",
+        "displayName": "Clinical Guidelines (Azure AI Search)",
+        "type": "AzureAISearch",
+        "category": "Clinical Knowledge",
+        "tags": ["guidelines", "protocols", "best-practices", "evidence-based"]
+      },
+      {
+        "id": "drug-interactions",
+        "file": "knowledgeBases/drug-interactions.yaml",
+        "urn": "urn:enterprise:kb:drug-interactions:v1",
+        "displayName": "Drug Interactions Database (Postgres)",
+        "type": "PostgresPgvector",
+        "category": "Medication Safety",
+        "tags": ["medications", "drug-interactions", "pharmacy", "safety"]
+      },
+      {
+        "id": "provider-directory",
+        "file": "knowledgeBases/provider-directory.yaml",
+        "urn": "urn:enterprise:kb:provider-directory:v1",
+        "displayName": "Provider Directory (Azure AI Search)",
+        "type": "AzureAISearch",
+        "category": "Provider Management",
+        "tags": ["providers", "directory", "specialists", "referrals"]
+      }
+    ],
+    "llmProfiles": [
+      {
+        "id": "clinical-precise",
+        "file": "llm-profiles/clinical-precise.yaml",
+        "displayName": "Clinical (Precise & Factual)",
+        "temperature": 0.3,
+        "useCase": "Clinical documentation, lab result analysis, care coordination",
+        "tags": ["precise", "factual", "clinical", "low-temperature"]
+      },
+      {
+        "id": "balanced-general",
+        "file": "llm-profiles/balanced-general.yaml",
+        "displayName": "Balanced (General Purpose)",
+        "temperature": 0.5,
+        "useCase": "General care coordination, patient engagement, workflow automation",
+        "tags": ["balanced", "general-purpose", "versatile"]
+      },
+      {
+        "id": "empathetic-creative",
+        "file": "llm-profiles/empathetic-creative.yaml",
+        "displayName": "Empathetic (Creative & Conversational)",
+        "temperature": 0.7,
+        "useCase": "Patient communications, health education, engagement campaigns",
+        "tags": ["empathetic", "creative", "conversational", "patient-facing"]
+      }
+    ],
+    "personas": [
+      {
+        "id": "clinical-specialist",
+        "file": "personas/clinical-specialist.yaml",
+        "displayName": "Clinical Specialist",
+        "domain": "Healthcare - Clinical Operations",
+        "tone": "Professional, Empathetic, Clear",
+        "tags": ["clinical", "healthcare", "patient-care", "empathetic"]
+      },
+      {
+        "id": "data-analyst",
+        "file": "personas/data-analyst.yaml",
+        "displayName": "Data Analyst",
+        "domain": "Healthcare Analytics",
+        "tone": "Analytical, Objective, Concise",
+        "tags": ["analytics", "data-science", "metrics", "objective"]
+      },
+      {
+        "id": "patient-advocate",
+        "file": "personas/patient-advocate.yaml",
+        "displayName": "Patient Advocate",
+        "domain": "Patient Experience",
+        "tone": "Warm, Supportive, Accessible",
+        "tags": ["patient-facing", "advocacy", "engagement", "supportive"]
+      }
+    ]
+  },
+  "statistics": {
+    "totalComponents": 14,
+    "mcpServers": 2,
+    "tools": 3,
+    "knowledgeBases": 3,
+    "llmProfiles": 3,
+    "personas": 3
+  }
+}

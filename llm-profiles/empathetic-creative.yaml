@@ -1,0 +1,21 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Empathetic (Creative & Conversational)
+# description: Higher temperature (0.7) for more natural, empathetic communication. Best for patient education, engagement messages, care navigation support, and human-centered interactions.
+# useCase: Patient communications, health education, engagement campaigns
+# tags: [empathetic, creative, conversational, patient-facing]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+llmTemplate:
+  provider: AzureOpenAI
+  gatewayRef:
+    urn: "urn:enterprise:gateway:clinical-llm:v1"
+  model: "gpt-4o"
+  parameters:
+    temperature: 0.7
+    topP: 1.0
+    maxTokens: 4000
+    stopSequences: ["[END_CARE_PLAN]"]

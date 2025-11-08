@@ -1,0 +1,22 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Appointment Scheduler
+# description: Schedule and manage patient appointments across multiple providers and specialties. Check availability and send reminders.
+# dependsOnServer: urn:enterprise:mcp:scheduling:v1
+# category: Scheduling
+# tags: [appointments, scheduling, calendar]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+toolTemplate:
+  identity:
+    urn: "urn:enterprise:tool:appointment:v1"
+  name: "appointmentScheduler"
+  description: "Schedule and manage patient appointments"
+  mcp:
+    serverRef:
+      urn: "urn:enterprise:mcp:scheduling:v1"
+    toolName: "scheduleAppointment"
+  cacheTTL: 300

@@ -1,0 +1,22 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Scheduling System
+# description: Appointment scheduling and calendar management system with API key authentication. Manages provider schedules, patient appointments, and availability.
+# category: Healthcare Systems
+# tags: [scheduling, appointments, calendar]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+identity:
+  urn: "urn:enterprise:mcp:scheduling:v1"
+  displayName: "Scheduling System"
+url: "https://mcp-scheduling.enterprise.com"
+protocol: https
+authentication:
+  type: ApiKey
+  apiKey:
+    headerName: "X-API-Key"
+    secretRef:
+      keyName: "scheduling-api-key"

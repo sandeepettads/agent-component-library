@@ -1,0 +1,25 @@
+# ---------------------------------
+# METADATA FOR THE CHATBOT
+# ---------------------------------
+# displayName: Care Plan Manager
+# description: Create, update, and manage comprehensive patient care plans. Track goals, interventions, and outcomes.
+# dependsOnServer: urn:enterprise:mcp:ehr-server:v1
+# category: Care Coordination
+# tags: [care-plans, treatment, patient-care]
+
+# ---------------------------------
+# THE ACTUAL YAML SNIPPET
+# ---------------------------------
+toolTemplate:
+  identity:
+    urn: "urn:enterprise:tool:care-plan:v1"
+  name: "carePlanManager"
+  description: "Create, update, and manage patient care plans"
+  mcp:
+    serverRef:
+      urn: "urn:enterprise:mcp:ehr-server:v1"
+    toolName: "manageCareplan"
+  defaults:
+    planType: "comprehensive"
+    reviewPeriod: "30days"
+  timeoutMs: 10000
